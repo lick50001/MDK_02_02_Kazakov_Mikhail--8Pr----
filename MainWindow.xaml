@@ -1,0 +1,88 @@
+﻿<Window x:Class="WeatherApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Прогноз погоды" Height="680" Width="880"
+        Background="#F5F5F7" WindowStartupLocation="CenterScreen">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,12">
+            <StackPanel Orientation="Vertical" DockPanel.Dock="Left">
+                <TextBlock Text="Прогноз погоды — Пермь" FontSize="20" FontWeight="SemiBold" Foreground="#222222"/>
+                <TextBlock x:Name="StatusText" Text="Загрузка данных..." FontSize="12" Foreground="#777777" Margin="0,2,0,0"/>
+            </StackPanel>
+            <Button x:Name="RefreshButton" Content="Обновить" Width="110" Height="34"
+                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Background="#FFFFFF" BorderBrush="#CCCCCC" Foreground="#222222"
+                    FontSize="13" Cursor="Hand" Click="RefreshButton_Click"/>
+        </DockPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="ForecastItemsControl">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#FFFFFF" CornerRadius="8" Padding="20,16" Margin="0,0,0,14"
+                                BorderBrush="#E6E6E6" BorderThickness="1">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="170"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="95"/>
+                                        <ColumnDefinition Width="95"/>
+                                        <ColumnDefinition Width="105"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding DayNumber}" FontSize="34" FontWeight="SemiBold" Foreground="#222222" Margin="0,0,10,0"/>
+                                        <TextBlock Text="{Binding MonthAndLabel}" FontSize="13" Foreground="#666666" VerticalAlignment="Center"/>
+                                    </StackPanel>
+
+                                    <TextBlock Grid.Column="2" Text="Давление,&#x0a;мм рт. ст." FontSize="12" Foreground="#888888" TextAlignment="Center" VerticalAlignment="Bottom"/>
+                                    <TextBlock Grid.Column="3" Text="Влажность" FontSize="12" Foreground="#888888" TextAlignment="Center" VerticalAlignment="Bottom"/>
+                                    <TextBlock Grid.Column="4" Text="Ветер, м/с" FontSize="12" Foreground="#888888" TextAlignment="Center" VerticalAlignment="Bottom"/>
+                                    <TextBlock Grid.Column="5" Text="Ощущается как" FontSize="12" Foreground="#888888" TextAlignment="Center" VerticalAlignment="Bottom"/>
+                                </Grid>
+
+                                <ItemsControl ItemsSource="{Binding Periods}" Grid.IsSharedSizeScope="True">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Height="48">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="170" SharedSizeGroup="ColPeriod"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="110" SharedSizeGroup="ColPressure"/>
+                                                    <ColumnDefinition Width="95"  SharedSizeGroup="ColHumidity"/>
+                                                    <ColumnDefinition Width="95"  SharedSizeGroup="ColWind"/>
+                                                    <ColumnDefinition Width="105" SharedSizeGroup="ColFeels"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding PeriodName}" FontSize="12" Foreground="#777777"/>
+                                                    <TextBlock Text="{Binding TemperatureRange}" FontSize="16" FontWeight="SemiBold" Foreground="#222222"/>
+                                                </StackPanel>
+
+                                                <TextBlock Grid.Column="1" Text="{Binding Condition}" FontSize="14" Foreground="#222222"
+                           VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,10,0"/>
+                                                <TextBlock Grid.Column="2" Text="{Binding Pressure}"  FontSize="14" Foreground="#222222" TextAlignment="Center" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="3" Text="{Binding Humidity}"  FontSize="14" Foreground="#222222" TextAlignment="Center" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="4" Text="{Binding Wind}"      FontSize="14" Foreground="#222222" TextAlignment="Center" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="5" Text="{Binding FeelsLike}" FontSize="14" Foreground="#222222" TextAlignment="Center" VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <TextBlock Text="{Binding UvText}" FontSize="12" Foreground="#777777" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Window>
