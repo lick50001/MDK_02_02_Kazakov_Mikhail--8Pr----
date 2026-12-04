@@ -11,8 +11,6 @@
 
         <DockPanel Grid.Row="0" Margin="0,0,0,12">
             <StackPanel Orientation="Vertical" DockPanel.Dock="Left">
-                <TextBlock Text="Прогноз погоды — Пермь" FontSize="20" FontWeight="SemiBold" Foreground="#222222"/>
-                <TextBlock x:Name="StatusText" Text="Загрузка данных..." FontSize="12" Foreground="#777777" Margin="0,2,0,0"/>
             </StackPanel>
             <Button x:Name="RefreshButton" Content="Обновить" Width="110" Height="34"
                     HorizontalAlignment="Right" VerticalAlignment="Center"

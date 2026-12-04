@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Anonim\\Desktop\\WeatherApp\\WeatherApp.csproj": {}
+    "C:\\Users\\Anonim\\Desktop\\Новая папка\\WeatherApp.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Anonim\\Desktop\\WeatherApp\\WeatherApp.csproj": {
+    "C:\\Users\\Anonim\\Desktop\\Новая папка\\WeatherApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Anonim\\Desktop\\WeatherApp\\WeatherApp.csproj",
+        "projectUniqueName": "C:\\Users\\Anonim\\Desktop\\Новая папка\\WeatherApp.csproj",
         "projectName": "WeatherApp",
-        "projectPath": "C:\\Users\\Anonim\\Desktop\\WeatherApp\\WeatherApp.csproj",
+        "projectPath": "C:\\Users\\Anonim\\Desktop\\Новая папка\\WeatherApp.csproj",
         "packagesPath": "C:\\Users\\Anonim\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Anonim\\Desktop\\WeatherApp\\obj\\",
+        "outputPath": "C:\\Users\\Anonim\\Desktop\\Новая папка\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Anonim\\AppData\\Roaming\\NuGet\\NuGet.Config",

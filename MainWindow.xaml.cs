@@ -32,16 +32,13 @@ namespace WeatherApp
             try
             {
                 RefreshButton.IsEnabled = false;
-                StatusText.Text = "Обновление данных...";
 
                 List<DayWeather> days = await _weatherService.GetForecastAsync();
                 ForecastItemsControl.ItemsSource = days;
 
-                StatusText.Text = $"Обновлено: {DateTime.Now:dd.MM.yyyy HH:mm:ss}";
             }
             catch (Exception ex)
             {
-                StatusText.Text = "Ошибка загрузки данных";
                 MessageBox.Show($"Не удалось получить данные о погоде: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
