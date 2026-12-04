@@ -75,9 +75,6 @@
                       ItemsSource="{Binding Cities}" SelectedItem="{Binding SelectedCity}"
                       DisplayMemberPath="Display"/>
             <Button Content="Обновить" Command="{Binding RefreshCommand}" Margin="12,0,0,0"/>
-            <CheckBox Content="Из API (без кэша)" IsChecked="{Binding ForceRefresh}"
-                      Margin="14,0,0,0" VerticalAlignment="Center"/>
-            <Button Content="Очистить кэш" Command="{Binding ClearCacheCommand}" Margin="12,0,0,0"/>
         </StackPanel>
 
         <DataGrid Grid.Row="2" ItemsSource="{Binding Rows}"
